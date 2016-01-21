@@ -2,5 +2,5 @@
 
 ## Development Notes
 
-- [Key data structures](Data-Structure)
+- [Data structures](Data-Structure)
 - [Node communication](Node-Communication)
