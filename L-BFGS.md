@@ -17,7 +17,7 @@ for (int k = 0; k < max_num_epochs; ++k) {
   α = 1;
   while (wolf_condition_not_satisfied) {
      PushGradient(k);
-     LineSearch(α);
+     LineSearch(k, α);
      α *= ρ;
   }
 }
