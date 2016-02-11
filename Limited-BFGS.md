@@ -15,13 +15,18 @@ for (int k = 0; k < max_num_epochs; ++k) {
   PrepareCalcDirection(k);
   CalcDirection(k);
   α = 1;
-  while (wolf_condition_not_satisfied) {
+  while (wolfe_condition_not_satisfied) {
      PushGradient(k);
      LineSearch(k, α);
      α *= ρ;
   }
 }
 ```
+
+The wolfe condition 
+
+1. *f(w<sub>k</sub>+αp<sub>k</sub>) <= f(w<sub>k</sub>)+c<sub>1</sub>αp<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>)*
+2. *p<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>+αp<sub>k</sub>) >= c<sub>2</sub>p<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>)*
 
 | method | Worker nodes | Server nodes |
 | --- | --- | --- |
