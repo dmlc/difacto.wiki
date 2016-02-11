@@ -25,8 +25,8 @@ for (int k = 0; k < max_num_epochs; ++k) {
 
 The wolfe condition 
 
-1. *f(w<sub>k</sub>+αp<sub>k</sub>) <= f(w<sub>k</sub>)+c<sub>1</sub>αp<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>)*
-2. *p<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>+αp<sub>k</sub>) >= c<sub>2</sub>p<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>)*
+1. *f(w<sub>k</sub>+αp<sub>k</sub>) ≤ f(w<sub>k</sub>)+c<sub>1</sub>αp<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>)*
+2. *p<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>+αp<sub>k</sub>) ≥ c<sub>2</sub>p<sub>k</sub><sup>T</sup>∂f(w<sub>k</sub>)*
 
 | method | Worker nodes | Server nodes |
 | --- | --- | --- |
