@@ -25,7 +25,7 @@ for (int k = 0; k < max_num_epochs; ++k) {
 
 | method | Worker nodes | Server nodes |
 | --- | --- | --- |
-| PrepareData | 1. find the unique feature IDs and the counts of appearance <br> 2. push to severs <br> **Return:** number of examples read | - |
+| PrepareData | 1. find the unique feature IDs <br> 2. count the feature appearance <br> 3. push all to severs <br> **Return:** number of examples read | - |
 | InitServer | - | 1. initialize *w<sub>0</sub>* <br> **Return:** *r(w<sub>0</sub>)* |
 | InitWorker | 1. pull *w<sub>0</sub>* from servers <br> 2. calculate *∂ℓ(w<sub>0</sub>)* <br> **Return:** *ℓ(w<sub>0</sub>)* | - |
 | PushGradient(k) | 1. push *∂ℓ(w<sub>k</sub>)* to servers | 1. wait workers <br> 2. *∂f(w<sub>k</sub>)=∂ℓ(w<sub>k</sub>)+∂r(w<sub>k</sub>)* <br> 3. add *∂f(w<sub>k</sub>) - ∂f(w<sub>k-1</sub>)* to *s* |
