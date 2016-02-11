@@ -11,12 +11,12 @@ PrepareData();
 InitServer();
 InitWorker();
 for (int k = 0; k < max_num_epochs; ++k) {
-  PushGradient();
-  PrepareCalcDirection();
-  CalcDirection();
+  PushGradient(k);
+  PrepareCalcDirection(k);
+  CalcDirection(k);
   α = 1;
   while (wolf_condition_not_satisfied) {
-     PushGradient();
+     PushGradient(k);
      LineSearch(α);
      α *= ρ;
   }
@@ -28,7 +28,7 @@ for (int k = 0; k < max_num_epochs; ++k) {
 | PrepareData | 1. find the unique feature IDs and the counts of appearance <br> 2. push to severs <br> **Return:** number of examples read | - |
 | InitServer | - | 1. initialize *w<sub>0</sub>* <br> **Return:** *r(w<sub>0</sub>)* |
 | InitWorker | 1. pull *w<sub>0</sub>* from servers <br> 2. calculate *∂ℓ(w<sub>0</sub>)* <br> **Return:** *ℓ(w<sub>0</sub>)* | - |
-| PushGradient | 1. push *∂ℓ(w<sub>k</sub>)* to servers | 1. wait workers. 2. *∂f(w<sub>k</sub>)=∂ℓ(w<sub>k</sub>)+∂r(w<sub>k</sub>)* <br> 3. add *∂f(w<sub>k</sub>) - ∂f(w<sub>k-1</sub>)* to *s* |
-| PrepareCalcDirection | - | 1. add *w<sub>k</sub> - w<sub>k-1</sub>* to *y* <br> **Return:** changes of *[s,y,∂f]<sup>T<sup>[s,y,∂f]* |  
-| CalcDirection | - | 1. calculate *p<sub>k</sub>* by the two-loop <br> **Return** *p<sub>k</sub><sup>T</sup>∂ℓ(w<sub>k</sub>)* |
-| LineSearch | 1. pull *p<sub>k</sub>* if not yet <br> 2. *w<sub>k+1</sub> = <sub>k</sub>w<sub>k</sub>+αp<sub>k</sub>* <br> 3. calculate *∂ℓ(w<sub>k+1</sub>)* <br> **Return:** [*ℓ(w<sub>k+1</sub>), ∂ℓ(w<sub>k+1</sub>)<sup>T</sup>p<sub>k</sub>*] | **Return:** [*r(w<sub>k+1</sub>)*, *∂r(w<sub>k+1</sub>)<sup>T</sup>p<sub>k</sub>*] |
+| PushGradient(k) | 1. push *∂ℓ(w<sub>k</sub>)* to servers | 1. wait workers <br> 2. *∂f(w<sub>k</sub>)=∂ℓ(w<sub>k</sub>)+∂r(w<sub>k</sub>)* <br> 3. add *∂f(w<sub>k</sub>) - ∂f(w<sub>k-1</sub>)* to *s* |
+| PrepareCalcDirection(k) | - | 1. add *w<sub>k</sub> - w<sub>k-1</sub>* to *y* <br> **Return:** changes of *[s,y,∂f]<sup>T</sup>[s,y,∂f]* |  
+| CalcDirection(k) | - | 1. calculate *p<sub>k</sub>* by the two-loop <br> **Return** *p<sub>k</sub><sup>T</sup>∂ℓ(w<sub>k</sub>)* |
+| LineSearch(k,α) | 1. pull *p<sub>k</sub>* if not yet <br> 2. *w<sub>k+1</sub> = w<sub>k</sub>+αp<sub>k</sub>* <br> 3. calculate *∂ℓ(w<sub>k+1</sub>)* <br> **Return:** [*ℓ(w<sub>k+1</sub>), ∂ℓ(w<sub>k+1</sub>)<sup>T</sup>p<sub>k</sub>*] | 1. *w<sub>k+1</sub> = w<sub>k</sub>+αp<sub>k</sub>* <br>  **Return:** [*r(w<sub>k+1</sub>)*, *∂r(w<sub>k+1</sub>)<sup>T</sup>p<sub>k</sub>*] |
